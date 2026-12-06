@@ -1,4 +1,4 @@
-"""Open an interactive plot for one of the CSV recordings in 12-3."""
+"""Open an interactive plot for a numbered Dingo ECVT recording."""
 
 import argparse
 import csv
@@ -117,14 +117,14 @@ def build_figure(filename, columns):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Plot one recording from 12-3 in your browser.",
+        description="Plot one Dingo ECVT recording in your browser.",
         allow_abbrev=False,
     )
     recordings = sorted(
-        path for path in DATA_DIR.glob("*.csv") if re.fullmatch(r"data\d+", path.stem)
+        path for path in DATA_DIR.glob("*/data*.csv") if re.fullmatch(r"data\d+", path.stem)
     )
     if not recordings:
-        parser.error(f"No dataNNN.csv recordings found in {DATA_DIR}.")
+        parser.error(f"No dataNNN.csv recordings found in subfolders of {DATA_DIR}.")
 
     selection = parser.add_mutually_exclusive_group(required=True)
     for path in recordings:
